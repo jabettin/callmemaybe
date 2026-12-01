@@ -5,10 +5,13 @@ from pydantic import BaseModel, ValidationError
 
 
 class PromptSpec(BaseModel):
+    """A single natural language test prompt."""
+
     prompt: str
 
 
 def prompt_loader(path: Path) -> list[PromptSpec]:
+    """Load and validate a prompts JSON file."""
     try:
         raw_text = path.read_text()
     except OSError as exc:

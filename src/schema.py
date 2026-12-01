@@ -5,10 +5,14 @@ from pydantic import BaseModel, ValidationError
 
 
 class ParameterSpec(BaseModel):
+    """A single parameter's or return value's declared JSON type."""
+
     type: str
 
 
 class FunctionDefinition(BaseModel):
+    """One callable function's name, parameters, and return type."""
+
     name: str
     description: str
     parameters: dict[str, ParameterSpec]
@@ -16,6 +20,7 @@ class FunctionDefinition(BaseModel):
 
 
 def load_function_definitions(path: Path) -> list[FunctionDefinition]:
+    """Load and validate a functions-definition JSON file."""
     try:
         raw_text = path.read_text()
     except OSError as exc:
@@ -29,4 +34,6 @@ def load_function_definitions(path: Path) -> list[FunctionDefinition]:
     try:
         return [FunctionDefinition.model_validate(item) for item in raw_data]
     except ValidationError as exc:
-        raise RuntimeError(f"Function definitions in {path} do not match expected schema: {exc}") from exc
+        raise RuntimeError(
+            f"Function definitions in {path} do not match expected schema: {exc}"
+        ) from exc
